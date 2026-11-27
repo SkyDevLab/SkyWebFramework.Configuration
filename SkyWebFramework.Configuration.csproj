@@ -1,0 +1,90 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<!-- Multi-targeting for LTS versions only (.NET 6 and 8) -->
+		<!-- Note: .NET 7 support ended May 2024, most users skip it -->
+		<TargetFrameworks>net6.0;net8.0</TargetFrameworks>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<LangVersion>latest</LangVersion>
+		<DefaultItemExcludes>$(DefaultItemExcludes);SkyWebFramework.Configuration.Tests\**</DefaultItemExcludes>
+
+		<!-- NuGet Package Metadata -->
+		<PackageId>SkyWebFramework.Configuration</PackageId>
+		<Version>1.0.2</Version>
+		<Authors>Surya Pratap Singh</Authors>
+		<Company>SkyWebFramework</Company>
+		<Product>EasyConfig - Advanced Configuration Management</Product>
+		<Description>Comprehensive configuration management library for .NET with 8 unique features: Property-Level Change Tracking, Configuration Snapshots, Persistent Storage (File/Database), Simple Key-Value Extensions, Environment Overrides, Change History, Auto-Validation, and Type-Safe Access. Perfect for building robust applications with auditable configuration management.</Description>
+		<PackageTags>configuration;asp-net-core;options-pattern;validation;change-tracking;configuration-management;persistence;snapshot;audit-trail;type-safety;dotnet;csharp;entity-framework;data-annotations;skywebframework</PackageTags>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<RepositoryType>git</RepositoryType>
+		<PackageProjectUrl>https://github.com/SkyDevLab/SkyWebFramework.Configuration</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/SkyDevLab/SkyWebFramework.Configuration.git</RepositoryUrl>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageIcon>SkyWebFramework.png</PackageIcon>
+		<Copyright>Copyright © 2026 Surya Pratap Singh</Copyright>
+		<PackageReleaseNotes>
+			v1.0.2:
+			- Fixed nullable return warning in GetValueOrDefault
+			- Added open-source repository metadata and unit test suite (SkyWebFramework.Configuration.Tests)
+
+			v1.0.0:
+			- Initial release
+			- Property-level change tracking with callbacks
+			- Configuration snapshots for rollback/comparison
+			- Persistent storage (JSON file and database)
+			- 20+ simple key-value extension methods
+			- Environment-specific configuration overrides
+			- Comprehensive DataAnnotations validation
+			- Change history with configurable retention
+			- Type-safe configuration access
+		</PackageReleaseNotes>
+
+		<!-- Build Configuration -->
+		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<IncludeSymbols>true</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+		<PublishRepositoryUrl>true</PublishRepositoryUrl>
+		<EmbedUntrackedSources>true</EmbedUntrackedSources>
+
+		<!-- Optional: Strong Naming -->
+		<!-- <SignAssembly>true</SignAssembly> -->
+		<!-- <AssemblyOriginatorKeyFile>key.snk</AssemblyOriginatorKeyFile> -->
+	</PropertyGroup>
+
+	<!-- Package Dependencies with Multi-Targeting Support -->
+	<!-- Only LTS versions: .NET 6 and .NET 8 -->
+	<ItemGroup Condition="'$(TargetFramework)' == 'net6.0'">
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="6.0.36" />
+		<PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="6.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="6.0.0" />
+		<PackageReference Include="System.ComponentModel.Annotations" Version="5.0.0" />
+	</ItemGroup>
+
+	<ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.11" />
+		<PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="8.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="8.0.2" />
+		<PackageReference Include="System.ComponentModel.Annotations" Version="5.0.0" />
+	</ItemGroup>
+
+	<!-- Development Dependencies (not included in package) -->
+	<ItemGroup>
+		<PackageReference Include="Microsoft.SourceLink.GitHub" Version="8.0.0" PrivateAssets="All" />
+	</ItemGroup>
+
+	<!-- Include files in NuGet package -->
+	<ItemGroup>
+		<None Include="README.md" Pack="true" PackagePath="\" />
+		<None Include="SkyWebFramework.png" Pack="true" PackagePath="\" Condition="Exists('SkyWebFramework.png')" />
+		<None Include="LICENSE" Pack="true" PackagePath="\" Condition="Exists('LICENSE')" />
+	</ItemGroup>
+
+	<!-- Documentation -->
+	<PropertyGroup>
+		<DocumentationFile>bin\$(Configuration)\$(TargetFramework)\$(AssemblyName).xml</DocumentationFile>
+		<NoWarn>$(NoWarn);1591</NoWarn>
+		<!-- Suppress missing XML comment warnings -->
+	</PropertyGroup>
+</Project>
