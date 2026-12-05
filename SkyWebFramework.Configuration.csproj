@@ -10,7 +10,7 @@
 
 		<!-- NuGet Package Metadata -->
 		<PackageId>SkyWebFramework.Configuration</PackageId>
-		<Version>1.0.3</Version>
+		<Version>1.0.4</Version>
 		<Deterministic>true</Deterministic>
 		<Authors>Surya Pratap Singh</Authors>
 		<Company>SkyWebFramework</Company>
