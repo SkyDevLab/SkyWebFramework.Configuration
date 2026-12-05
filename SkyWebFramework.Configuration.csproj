@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<!-- Multi-targeting for LTS versions only (.NET 6 and 8) -->
 		<!-- Note: .NET 7 support ended May 2024, most users skip it -->
